@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من الاختبار إلى الانطلاق | خطة الإطلاق التجريبي للمنصة التعليمية – KAAF Group</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            green: '#00875A',
+                            greenLight: '#00B377',
+                            greenDeep: '#023824',
+                            gold: '#D4AF37',
+                            goldLight: '#F5DE88',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA',
+                            rose: '#E11D48',
+                            roseLight: '#FB7185',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            amber: '#F59E0B',
+                            dark: '#030812',
+                            darkSlate: '#081220',
+                            cardBg: '#0B1A2E',
+                            border: '#1B314B'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-blue': '0 0 40px -10px rgba(10, 76, 134, 0.7)',
+                        'glow-green': '0 0 40px -10px rgba(0, 135, 90, 0.75)',
+                        'glow-purple': '0 0 40px -10px rgba(124, 58, 237, 0.7)',
+                        'glow-gold': '0 0 40px -10px rgba(212, 175, 55, 0.65)',
+                        'web-card': '0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #030812;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030812; }
+        ::-webkit-scrollbar-thumb { background: #1B314B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00B377; }
+
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .kaaf-colorful-ribbon {
+            background: linear-gradient(90deg, #00875A 0%, #00B377 25%, #D4AF37 50%, #06B6D4 75%, #0A4C86 100%);
+            height: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        .web-card-green {
+            background: linear-gradient(135deg, rgba(6, 42, 30, 0.88) 0%, rgba(3, 18, 13, 0.96) 100%);
+            border: 1px solid rgba(0, 179, 119, 0.38);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-green:hover {
+            border-color: rgba(0, 179, 119, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 135, 90, 0.5);
+        }
+
+        .web-card-gold {
+            background: linear-gradient(135deg, rgba(34, 26, 9, 0.88) 0%, rgba(15, 11, 4, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-gold:hover {
+            border-color: rgba(212, 175, 55, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.4);
+        }
+
+        .web-card-blue {
+            background: linear-gradient(135deg, rgba(10, 30, 56, 0.84) 0%, rgba(5, 16, 32, 0.95) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-blue:hover {
+            border-color: rgba(28, 117, 200, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(10, 76, 134, 0.5);
+        }
+
+        .web-card-cyan {
+            background: linear-gradient(135deg, rgba(8, 36, 48, 0.84) 0%, rgba(4, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-cyan:hover {
+            border-color: rgba(6, 182, 212, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.5);
+        }
+
+        .web-card-purple {
+            background: linear-gradient(135deg, rgba(26, 18, 50, 0.84) 0%, rgba(12, 8, 24, 0.95) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-purple:hover {
+            border-color: rgba(167, 139, 250, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.5);
+        }
+
+        .web-card-light {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.97) 0%, rgba(241, 245, 249, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #0F172A;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-light h2, .web-card-light h3, .web-card-light h4 {
+            text-shadow: none;
+        }
+
+        @keyframes float-alive-left {
+            0%, 100% { transform: translateY(0px) rotate(0deg); box-shadow: 0 10px 25px -5px rgba(0, 135, 90, 0.6), 0 0 20px rgba(0, 179, 119, 0.4); }
+            50% { transform: translateY(-9px) rotate(1deg); box-shadow: 0 20px 35px -5px rgba(0, 135, 90, 0.85), 0 0 32px rgba(212, 175, 55, 0.55); }
+        }
+        @keyframes float-alive-right {
+            0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.5), 0 0 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: translateY(-9px) scale(1.04); box-shadow: 0 20px 35px -5px rgba(37, 211, 102, 0.8), 0 0 32px rgba(37, 211, 102, 0.65); }
+        }
+        .animate-floating-kaaf { animation: float-alive-left 4s ease-in-out infinite; }
+        .animate-floating-whatsapp { animation: float-alive-right 4s ease-in-out infinite 0.7s; }
+
+        .nav-link { position: relative; transition: color 0.2s; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; right: 0;
+            width: 0; height: 2px; background: #D4AF37; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-green selection:text-white">
+
+    <!-- INTERACTIVE CANVAS -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- Top Accent Ribbon -->
+    <div class="kaaf-colorful-ribbon fixed top-0 left-0 right-0 z-50"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-1 z-50 bg-kaaf-dark/88 backdrop-blur-xl border-b border-kaaf-border/70 px-4 lg:px-10 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#slide-1" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-gold/60 p-0.5 bg-black shrink-0 shadow-glow-green transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF <span class="text-kaaf-greenLight">GROUP</span></span>
+                        <span class="px-2 py-0.5 rounded-full bg-kaaf-green/35 text-kaaf-goldLight text-[10px] font-extrabold border border-kaaf-gold/40">Soft Launch Plan</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">Product Launch Consulting • EdTech • Saudi Curricula</p>
+                </div>
+            </a>
+
+            <nav class="hidden xl:flex items-center gap-3.5 text-xs font-bold text-gray-300">
+                <a href="#slide-2" class="nav-link hover:text-white">لماذا التجريبي؟</a>
+                <a href="#slide-4" class="nav-link hover:text-white">حجم الإطلاق</a>
+                <a href="#slide-5" class="nav-link hover:text-white">الأسابيع الثلاثة</a>
+                <a href="#slide-8" class="nav-link hover:text-white">آلية الاختبار</a>
+                <a href="#slide-9" class="nav-link hover:text-white">التسويق الموجه</a>
+                <a href="#slide-10" class="nav-link hover:text-white">مؤشرات KPI</a>
+                <a href="#slide-11" class="nav-link hover:text-white">معايير التوسع</a>
+                <a href="#slide-12" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-green to-kaaf-greenLight text-white font-black hover:brightness-110 shadow-sm transition flex items-center gap-1.5 border border-kaaf-gold/40">
+                    <i class="fa-solid fa-handshake text-xs text-kaaf-goldLight"></i>
+                    <span>دور KAAF Group</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-left font-ibm border-l border-kaaf-border/80 pl-3">
+                    <span class="text-[10px] text-kaaf-gold font-bold uppercase">3-WEEK PILOT ROADMAP</span>
+                    <span class="text-xs font-black text-white">منصة تعليم اللغة الإنجليزية</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING KAAF LOGO BUTTON (BOTTOM LEFT) -->
+    <aside id="floating-kaaf-btn" class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener" title="KAAF Group | الموقع الرسمي" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-gold/85 p-0.5 bg-black/90 animate-floating-kaaf transition-transform hover:scale-115 active:scale-95 group backdrop-blur-md">
+            <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+    <aside id="floating-wa-btn" class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نود%20مناقشة%20خطة%20الإطلاق%20التجريبي%20للمنصة%20التعليمية%20مع%20KAAF%20Group" target="_blank" rel="noopener" title="تواصل مباشر عبر واتساب (+966 57 953 4107)" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center border-2 border-emerald-200/80 animate-floating-whatsapp transition-transform hover:scale-115 active:scale-95 group shadow-lg">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-20">
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 01 — COVER                                                          -->
+        <!-- ========================================================================= -->
+        <section id="slide-1" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-16 web-card-green text-white backdrop-blur-lg shadow-glow-green">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/50 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-bold font-ibm tracking-wide">
+                        <i class="fa-solid fa-graduation-cap text-kaaf-gold"></i>
+                        <span>إعداد KAAF Group • استراتيجية الإطلاق التجريبي (Soft Launch)</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            من الاختبار إلى الانطلاق
+                            <span class="block text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-l from-kaaf-goldLight via-white to-kaaf-greenLight font-cairo mt-3">
+                                خطة الإطلاق التجريبي للمنصة التعليمية
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-bold text-emerald-100/90 font-cairo">
+                            منصة تعليم اللغة الإنجليزية وفق المناهج السعودية • بإشراف مدرسين متخصصين
+                        </p>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+                        خارطة طريق تنفيذية مدروسة لمدة <strong class="text-kaaf-goldLight">3 أسابيع</strong> تهدف لاختبار جاهزية المنصة تقنياً وتعليمياً وتشغيلياً على مجموعة محدودة ومنضبطة، ومعالجة أي ملاحظات بدقة قبل الانتقال إلى مرحلة التوسع والإطلاق الرسمي.
+                    </p>
+
+                    <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-gold/30 text-center">
+                            <span class="text-lg font-black text-kaaf-goldLight font-ibm block">3 أسابيع</span>
+                            <span class="text-[11px] text-gray-300 font-bold">مدة الخطة التجريبية</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 text-center">
+                            <span class="text-lg font-black text-kaaf-greenLight font-ibm block">10 – 15</span>
+                            <span class="text-[11px] text-gray-300 font-bold">طالباً في المجموعة الأولى</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-gold/30 text-center">
+                            <span class="text-lg font-black text-white font-ibm block">2 – 3</span>
+                            <span class="text-[11px] text-gray-300 font-bold">مدرسين متخصصين</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 text-center">
+                            <span class="text-lg font-black text-kaaf-goldLight font-ibm block">100%</span>
+                            <span class="text-[11px] text-gray-300 font-bold">تركيز على جودة التجربة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Realistic EdTech Frame -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-kaaf-gold/50 shadow-2xl bg-kaaf-cardBg">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x600/023824/D4AF37?text=KAAF+Group+EdTech+Soft+Launch'" alt="التعليم الإلكتروني التفاعلي وفق المناهج السعودية" class="w-full h-72 sm:h-80 object-cover">
+                        <div class="p-5 bg-gradient-to-t from-black via-kaaf-darkSlate/95 to-transparent">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-kaaf-goldLight font-black">إعداد KAAF Group</span>
+                                <span class="text-kaaf-greenLight font-mono font-bold">PILOT PHASE</span>
+                            </div>
+                            <p class="text-xs text-gray-200 mt-1">
+                                نبدأ بهدوء، نختبر كل تفصيلة عملياً، ونبني أساساً صلباً لانطلاقة واثقة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 02 — WHY START WITH A SOFT LAUNCH?                                  -->
+        <!-- ========================================================================= -->
+        <section id="slide-2" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/40">02</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">لماذا نبدأ بإطلاق تجريبي؟</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Controlled Soft Launch Philosophy</span>
+            </div>
+
+            <div class="web-card-light p-8 sm:p-10 rounded-3xl shadow-web-card space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-slate-200 pb-6">
+                    <div class="space-y-2 max-w-3xl">
+                        <span class="text-xs font-black text-kaaf-green uppercase tracking-wider">مبدأ التأسيس الصحيح</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                            نجاح المنصة التعليمية ما يبدأ بحملة تسويقية واسعة؛ يبدأ بالتأكد من جاهزية التجربة التعليمية والتقنية قبل التوسع.
+                        </h3>
+                    </div>
+                    <div class="px-5 py-3 rounded-2xl bg-kaaf-greenDeep text-white text-xs font-bold shrink-0 border border-kaaf-gold/60">
+                        <i class="fa-solid fa-shield-check text-kaaf-gold ml-1.5"></i>
+                        حماية السمعة وجودة التجربة من اليوم الأول
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-kaaf-green/15 text-kaaf-green flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">البدء بمجموعة محدودة ومنضبطة</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            استقبال عدد مدروس من الطلاب يسمح للفريق بمرافقة كل طالب وولي أمر عن قرب وفهم تجربتهم الحقيقية دون ضغط مبكر.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">اختبار جميع مراحل استخدام المنصة</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            نختبر رحلة المستخدم كاملة من لحظة التسجيل وتفعيل الحساب، مروراً بحضور الدروس، وحتى المتابعة والتقييم.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-kaaf-blue/15 text-kaaf-blue flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">معالجة الملاحظات قبل زيادة الأعداد</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            اكتشاف أي ثغرة تقنية أو تشغيلية ومعالجتها في بيئة هادئة أسهل بكثير وأقل تكلفة من معالجتها أمام مئات المستخدمين.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 03 — PILOT PHASE OBJECTIVES (4 PILLARS)                             -->
+        <!-- ========================================================================= -->
+        <section id="slide-3" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">03</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">أهداف المرحلة التجريبية (4 محاور رئيسية)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Core Pilot Objectives</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Pillar 1 -->
+                <div class="web-card-green p-6 sm:p-7 rounded-3xl space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-kaaf-green/35 border border-kaaf-greenLight/50 flex items-center justify-center text-kaaf-greenLight text-2xl">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <span class="text-[11px] font-mono font-bold text-kaaf-goldLight block">المحور الأول</span>
+                    <h3 class="text-lg font-black text-white">الجاهزية التقنية</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        التأكد من استقرار المنصة، وسلامة التسجيل والدخول، وعمل الدروس والواجهة بكفاءة على الجوال والكمبيوتر دون أعطال حرجة.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="web-card-gold p-6 sm:p-7 rounded-3xl space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-kaaf-gold/25 border border-kaaf-gold/50 flex items-center justify-center text-kaaf-gold text-2xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <span class="text-[11px] font-mono font-bold text-kaaf-goldLight block">المحور الثاني</span>
+                    <h3 class="text-lg font-black text-white">جودة التجربة التعليمية</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        قياس مستوى المدرسين، ومدى توافق أسلوب الشرح مع المناهج الدراسية السعودية، وتفاعل الطلاب واستيعابهم الفعلي.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="web-card-cyan p-6 sm:p-7 rounded-3xl space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-kaaf-cyan/30 border border-kaaf-cyanLight/50 flex items-center justify-center text-kaaf-cyanLight text-2xl">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <span class="text-[11px] font-mono font-bold text-kaaf-cyanLight block">المحور الثالث</span>
+                    <h3 class="text-lg font-black text-white">كفاءة التشغيل والمتابعة</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        اختبار انسيابية الجداول الدراسية، وسرعة استجابة الدعم الفني، وتنظيم التواصل اليومي مع الطلاب والمدرسين وأولياء الأمور.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="web-card-blue p-6 sm:p-7 rounded-3xl space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-kaaf-blue/35 border border-kaaf-cyan/50 flex items-center justify-center text-kaaf-cyanLight text-2xl">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <span class="text-[11px] font-mono font-bold text-kaaf-cyanLight block">المحور الرابع</span>
+                    <h3 class="text-lg font-black text-white">تقبل السوق والخدمة</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        رصد انطباعات أولياء الأمور والطلاب حول قيمة الخدمة وسهولة استخدام المنصة، لتحديد الجاهزية الفعلية للتوسع.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 04 — PILOT LAUNCH SCALE                                             -->
+        <!-- ========================================================================= -->
+        <section id="slide-4" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">04</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">حجم ونطاق الإطلاق التجريبي</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Controlled Pilot Scope</span>
+            </div>
+
+            <div class="web-card-green p-8 sm:p-10 rounded-3xl space-y-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="p-6 rounded-3xl bg-black/65 border border-kaaf-gold/45 text-center space-y-2">
+                        <i class="fa-solid fa-user-graduate text-kaaf-gold text-2xl"></i>
+                        <div class="text-3xl sm:text-4xl font-black text-white font-ibm">10 – 15</div>
+                        <h3 class="text-sm font-black text-kaaf-goldLight">طالباً في المجموعة الأولى</h3>
+                        <p class="text-[11px] text-gray-300">عدد مثالي للمتابعة الفردية الدقيقة ورصد كل ملاحظة.</p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-black/65 border border-kaaf-greenLight/45 text-center space-y-2">
+                        <i class="fa-solid fa-user-tie text-kaaf-greenLight text-2xl"></i>
+                        <div class="text-3xl sm:text-4xl font-black text-white font-ibm">2 – 3</div>
+                        <h3 class="text-sm font-black text-kaaf-greenLight">مدرسين متخصصين</h3>
+                        <p class="text-[11px] text-gray-300">متمكنون من المناهج السعودية وأساليب الشرح التفاعلي.</p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-black/65 border border-kaaf-cyan/45 text-center space-y-2">
+                        <i class="fa-solid fa-layer-group text-kaaf-cyanLight text-2xl"></i>
+                        <div class="text-2xl sm:text-3xl font-black text-white font-cairo pt-1">مرحلة واحدة</div>
+                        <h3 class="text-sm font-black text-kaaf-cyanLight">أو صفوف دراسية متقاربة</h3>
+                        <p class="text-[11px] text-gray-300">لتوحيد معايير التقييم وضبط جودة المحتوى والجدولة.</p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-black/65 border border-kaaf-gold/45 text-center space-y-2">
+                        <i class="fa-solid fa-calendar-week text-kaaf-gold text-2xl"></i>
+                        <div class="text-3xl sm:text-4xl font-black text-white font-ibm">3 أسابيع</div>
+                        <h3 class="text-sm font-black text-kaaf-goldLight">مدة تجريبية إجمالية</h3>
+                        <p class="text-[11px] text-gray-300">موزعة بين الاختبار التقني، التجربة التعليمية، والتحسين.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-black/55 border-r-4 border-kaaf-gold text-xs sm:text-sm text-gray-200 leading-relaxed">
+                    <strong class="text-kaaf-goldLight block mb-1">ليش اخترنا هذي الأرقام بالتحديد؟</strong>
+                    لأن الهدف في هذي المرحلة هو <strong>جودة الاختبار وليس كثرة الأعداد</strong>. هذا الحجم المدروس يضمن لنا متابعة كل طالب عن قرب، اكتشاف أي خلل تقني أو تشغيلي فوراً، وعدم تحميل المنصة أو الفريق التشغيلي ضغطاً مبكراً قبل التأكد من جاهزية كل شيء. (علماً أن هذه الأرقام نطاق استرشادي قابل للتعديل حسب طاقة المنصة التشغيلية).
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDES 05, 06 & 07 — 3-WEEK TIMELINE ROADMAP                              -->
+        <!-- ========================================================================= -->
+        <section id="slide-5" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">05 – 07</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الخطة الزمنية التنفيذية (3 أسابيع)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">3-Week Soft Launch Timeline</span>
+            </div>
+
+            <!-- Visual Timeline Progress Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-kaaf-greenDeep/80 border border-kaaf-greenLight/50 flex items-center justify-between">
+                    <div>
+                        <span class="text-kaaf-goldLight font-mono font-bold block">WEEK 01 • المرحلة الأولى</span>
+                        <strong class="text-white text-sm">الاختبار التقني (Technical Testing)</strong>
+                    </div>
+                    <i class="fa-solid fa-arrow-left text-kaaf-gold hidden md:block"></i>
+                </div>
+                <div class="p-4 rounded-2xl bg-kaaf-blueDeep/80 border border-kaaf-cyan/50 flex items-center justify-between">
+                    <div>
+                        <span class="text-kaaf-cyanLight font-mono font-bold block">WEEK 02 • المرحلة الثانية</span>
+                        <strong class="text-white text-sm">التجربة التعليمية المحدودة (Pilot Launch)</strong>
+                    </div>
+                    <i class="fa-solid fa-arrow-left text-kaaf-gold hidden md:block"></i>
+                </div>
+                <div class="p-4 rounded-2xl bg-black/75 border border-kaaf-gold/50 flex items-center justify-between">
+                    <div>
+                        <span class="text-kaaf-gold font-mono font-bold block">WEEK 03 • المرحلة الثالثة</span>
+                        <strong class="text-white text-sm">التقييم والتحسين (Evaluation &amp; Optimization)</strong>
+                    </div>
+                    <i class="fa-solid fa-flag-checkered text-kaaf-greenLight"></i>
+                </div>
+            </div>
+
+            <!-- 3 Detailed Phase Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Slide 5: Week 1 -->
+                <div id="week-1" class="web-card-green p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-green/40 text-kaaf-greenLight font-bold text-xs">الأسبوع الأول</span>
+                            <span class="text-xs font-mono font-bold text-kaaf-goldLight">Technical Testing</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white">المرحلة الأولى: الاختبار التقني</h3>
+                        <p class="text-xs text-gray-300">نختبر كل مسارات المنصة داخلياً قبل دعوة أي طالب:</p>
+                        <ul class="space-y-2 text-xs text-gray-200">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>إنشاء الحسابات وتسجيل الدخول واستعادة كلمات المرور.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>تجربة لوحة تحكم الطالب ولوحة تحكم المدرس.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>اختبار الوصول إلى الدروس والمحتوى التعليمي.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>اختبار الحصص المباشرة والصوت والصورة <em>(إذا كانت متاحة)</em>.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>تجربة المنصة عبر الجوال والكمبيوتر واختبار الإشعارات والرسائل.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>اختبار الدفع والاشتراكات <em>(إذا كانت مفعلة)</em> ومراجعة الصلاحيات وحماية بيانات الطلاب.</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-gold/45 text-xs space-y-1">
+                        <strong class="text-kaaf-goldLight block"><i class="fa-solid fa-file-shield"></i> المخرج النهائي:</strong>
+                        <p class="text-gray-200">تقرير بالمشاكل التقنية المكتشفة مع تحديد أولويات المعالجة، <strong>وعدم الانتقال للمرحلة التالية قبل حل المشاكل الحرجة</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Week 2 -->
+                <div id="week-2" class="web-card-blue p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight font-bold text-xs">الأسبوع الثاني</span>
+                            <span class="text-xs font-mono font-bold text-kaaf-cyanLight">Pilot Launch</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white">المرحلة الثانية: التجربة التعليمية المحدودة</h3>
+                        <p class="text-xs text-gray-300">نبدأ التشغيل الفعلي مع المجموعة التجريبية الأولى:</p>
+                        <ul class="space-y-2 text-xs text-gray-200">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>دعوة أول مجموعة مكونة من <strong>10 إلى 15 طالباً</strong>.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>تفعيل حساباتهم وإرشادهم خطوة بخطوة لاستخدام المنصة.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>بدء الدروس وفق جدول زمني محدد وواضح.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>متابعة أداء المدرسين وتوافق الشرح مع المنهج السعودي.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>مراقبة تفاعل الطلاب ومستوى استيعابهم أثناء الحصص.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight mt-0.5"></i><span>متابعة تجربة أولياء الأمور وتوثيق جميع الملاحظات والمشاكل أثناء الاستخدام.</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-cyan/45 text-xs space-y-1">
+                        <strong class="text-kaaf-cyanLight block"><i class="fa-solid fa-clipboard-check"></i> المخرج النهائي:</strong>
+                        <p class="text-gray-200">تقييم فعلي وموثق لجودة التجربة التعليمية ومدى سهولة استخدام المنصة لدى الطالب والمدرس وولي الأمر.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 7: Week 3 -->
+                <div id="week-3" class="web-card-gold p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-bold text-xs">الأسبوع الثالث</span>
+                            <span class="text-xs font-mono font-bold text-kaaf-goldLight">Evaluation &amp; Optimization</span>
+                        </div>
+                        <h3 class="text-xl font-black text-white">المرحلة الثالثة: التقييم والتحسين</h3>
+                        <p class="text-xs text-gray-300">نحلل النتائج وننفذ التحسينات لاتخاذ قرار التوسع:</p>
+                        <ul class="space-y-2 text-xs text-gray-200">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>جمع آراء وتقييمات الطلاب وأولياء الأمور بشكل منظم.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>تقييم أداء المدرسين والتزامهم وجودة تفاعلهم.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>تحليل المشاكل التقنية المتكررة ومراجعة سهولة التسجيل والاستخدام.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>مراجعة رحلة الاشتراك والدفع <em>(إذا كانت متاحة)</em>.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>ترتيب المشاكل حسب الأولوية وتنفيذ التحسينات الضرورية.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-gold mt-0.5"></i><span>إعداد تقرير نهائي شامل بجاهزية المنصة.</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-greenLight/45 text-xs space-y-1">
+                        <strong class="text-kaaf-greenLight block"><i class="fa-solid fa-award"></i> المخرج النهائي:</strong>
+                        <p class="text-gray-200">توصيات عملية وقرار واضح ومبني على المعطيات بشأن الانتقال إلى الإطلاق الرسمي.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 08 — PLATFORM TESTING MECHANISM & ISSUE LOG                         -->
+        <!-- ========================================================================= -->
+        <section id="slide-8" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">08</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">آلية اختبار المنصة وسجل متابعة المشاكل (Issue Log)</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Quality Assurance Matrix</span>
+            </div>
+
+            <div class="web-card-green p-6 sm:p-8 rounded-3xl space-y-6">
+                <div class="overflow-x-auto rounded-2xl border border-white/15">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-black/75 text-kaaf-goldLight font-black border-b border-kaaf-gold/30">
+                            <tr>
+                                <th class="p-4 w-1/5">العنصر</th>
+                                <th class="p-4 w-2/5">ما الذي يتم اختباره</th>
+                                <th class="p-4 w-2/5">النتيجة المطلوبة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-gray-200">
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">1. التسجيل</td>
+                                <td class="p-4">سهولة إنشاء الحساب وتفعيله واستعادة كلمة المرور.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">تسجيل سريع وسلس بدون تعقيد أو أخطاء تقنية.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">2. الاستخدام</td>
+                                <td class="p-4">وضوح الواجهة والتنقل بين الصفحات على الجوال والكمبيوتر.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">واجهة واضحة تتيح للطالب وولي الأمر الوصول المباشر دون حيرة.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">3. الدروس</td>
+                                <td class="p-4">جودة عرض المحتوى التعليمي وتوافقه مع المنهج السعودي.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">عرض منظم ومرتب يسهل متابعته وفهمه من الطالب.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">4. الحصص المباشرة</td>
+                                <td class="p-4">جودة الصوت والصورة واستقرار الاتصال <em>(عند توفرها)</em>.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">اتصال مستقر وصوت وصورة واضحان طوال وقت الحصة.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">5. المدرسون</td>
+                                <td class="p-4">جودة الشرح، التفاعل مع الطلاب، والالتزام بالجدول.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">شرح واضح يناسب مستوى الطلاب ويعزز مشاركتهم.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">6. المتابعة</td>
+                                <td class="p-4">وضوح تقدم الطالب ومستوى حضوره وأدائه <em>(عند توفر التقارير)</em>.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">صورة واضحة لولي الأمر والطالب عن مستوى التقدم.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">7. الدعم الفني</td>
+                                <td class="p-4">سرعة الاستجابة للاستفسارات وحل المشاكل التشغيلية.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">تجاوب سريع وحل فعال يطمئن ولي الأمر والطالب.</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4 font-black text-white">8. الاشتراكات</td>
+                                <td class="p-4">سهولة التسجيل والدفع والتجديد <em>(إذا كانت متاحة)</em>.</td>
+                                <td class="p-4 text-kaaf-greenLight font-bold">إتمام عملية الاشتراك والدفع بأمان ووضوح تام.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Issue Log Box -->
+                <div class="p-5 rounded-2xl bg-black/70 border border-kaaf-gold/45 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h4 class="text-sm font-black text-kaaf-goldLight flex items-center gap-2">
+                            <i class="fa-solid fa-bug-slash"></i>
+                            <span>آلية سجل المشاكل (Issue Log)</span>
+                        </h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            يتم إنشاء سجل موحد طوال الأسابيع الثلاثة لتوثيق كل ملاحظة أو مشكلة بدقة، وتصنيفها حسب: <strong>وصف المشكلة • درجة تأثيرها (حرجة / متوسطة / بسيطة) • الجهة المسؤولة عن معالجتها • وحالة الحل والتحقق منها</strong>.
+                        </p>
+                    </div>
+                    <div class="flex gap-2 shrink-0 text-[11px] font-bold">
+                        <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40">حرجة: تُحل فوراً</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40">متوسطة: تُجدول</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 09 — TARGETED PILOT MARKETING PLAN                                  -->
+        <!-- ========================================================================= -->
+        <section id="slide-9" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">09</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">خطة التسويق المحدودة والموجهة للإطلاق التجريبي</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Targeted Pilot Acquisition</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Content & Messaging -->
+                <div class="lg:col-span-7 web-card-green p-6 sm:p-8 rounded-3xl space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-kaaf-goldLight uppercase">تسويق منضبط وليس انتشاراً واسعاً</span>
+                        <h3 class="text-xl font-black text-white">الهدف استقطاب المجموعة التجريبية المناسبة فقط</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            في هذه المرحلة، نركز على رسائل واضحة ومباشرة تخاطب أولياء الأمور المهتمين بتطوير مستوى أبنائهم في اللغة الإنجليزية وفق المنهج السعودي، ونستقبل الطلبات عبر <strong>نموذج تسجيل بسيط</strong> لفرز المجموعة الأنسب.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-white/10">
+                            <strong class="text-kaaf-greenLight block mb-1"><i class="fa-solid fa-id-card ml-1"></i> منشورات تعريفية بالمنصة</strong>
+                            <span class="text-gray-300">شرح فكرة المنصة وأسلوبها المبسط والآمن للطلاب.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-white/10">
+                            <strong class="text-kaaf-goldLight block mb-1"><i class="fa-solid fa-user-check ml-1"></i> تقديم المدرسين وتخصصاتهم</strong>
+                            <span class="text-gray-300">إبراز خبرة المدرسين وقدرتهم على تبسيط القواعد والمفردات.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-white/10">
+                            <strong class="text-kaaf-cyanLight block mb-1"><i class="fa-solid fa-book-open ml-1"></i> ارتباط المنصة بالمناهج السعودية</strong>
+                            <span class="text-gray-300">توضيح توافق الدروس مع المنهج المدرسي المعتمد في المملكة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-white/10">
+                            <strong class="text-white block mb-1"><i class="fa-solid fa-sparkles ml-1"></i> الفائدة التعليمية ونموذج الانضمام</strong>
+                            <span class="text-gray-300">إبراز أثر المتابعة المستمرة وتوجيه المهتمين لنموذج تسجيل مختصر.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Test Ad Budget & Cap -->
+                <div class="lg:col-span-5 web-card-gold p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold text-xs font-black border border-kaaf-gold/50 inline-block">
+                            الإعلانات المدفوعة الاختبارية
+                        </span>
+                        <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-gold/45">
+                            <span class="text-xs text-gray-400 block">الميزانية الإعلانية الاختبارية المقترحة</span>
+                            <div class="text-2xl sm:text-3xl font-black text-kaaf-goldLight font-ibm mt-1">
+                                500 – 1,000 <span class="text-base font-cairo text-white">ريال سعودي إجمالاً</span>
+                            </div>
+                            <span class="text-[11px] text-gray-400 block mt-1">* بخلاف تكلفة إدارة الحملات</span>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-gray-200">
+                            <p><strong class="text-white">الاستهداف الجغرافي والديموغرافي:</strong> أولياء الأمور في المملكة العربية السعودية، مع التركيز على المراحل الدراسية التي تغطيها المنصة في هذه المرحلة.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-kaaf-greenDeep/90 border border-kaaf-greenLight/50 text-xs text-emerald-100">
+                        <strong class="text-kaaf-goldLight block mb-1"><i class="fa-solid fa-hand"></i> ضابط الإغلاق الفوري:</strong>
+                        تكون الإعلانات محدودة ومضبوطة، ويتم <strong>إيقاف الحملة واستقبال الطلبات فور اكتمال العدد المستهدف (10 – 15 طالباً)</strong> للحفاظ على جودة التجربة.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 10 — OPERATIONAL KPI TARGETS                                        -->
+        <!-- ========================================================================= -->
+        <section id="slide-10" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">10</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">مؤشرات قياس النجاح (KPIs) للمرحلة التجريبية</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Operational Benchmarks</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="web-card-green p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">نجاح الاختبارات التقنية الأساسية</span>
+                        <span class="text-2xl font-black text-kaaf-greenLight font-ibm">100%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-greenLight rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="web-card-gold p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">المشاكل التقنية الحرجة المفتوحة</span>
+                        <span class="text-2xl font-black text-kaaf-gold font-cairo">صفر</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-gold rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="web-card-cyan p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">تفعيل حسابات الطلاب المسجلين</span>
+                        <span class="text-2xl font-black text-kaaf-cyanLight font-ibm">≥ 90%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-cyanLight rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <div class="web-card-blue p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">إتمام التجربة التعليمية بنجاح</span>
+                        <span class="text-2xl font-black text-kaaf-cyanLight font-ibm">≥ 85%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-blueLight rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="web-card-green p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">رضا أولياء الأمور عن التجربة</span>
+                        <span class="text-2xl font-black text-kaaf-greenLight font-ibm">≥ 85%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-greenLight rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="web-card-gold p-6 rounded-3xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-300 font-bold">توثيق المشاكل والملاحظات</span>
+                        <span class="text-2xl font-black text-kaaf-gold font-ibm">100%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/70 overflow-hidden">
+                        <div class="h-full bg-kaaf-gold rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-black/65 border border-white/15 text-xs text-gray-300 flex items-center gap-3">
+                <i class="fa-solid fa-circle-info text-kaaf-gold text-base"></i>
+                <span>
+                    <strong>توضيح منهجي:</strong> هذه الأرقام تمثل <strong class="text-white">مستهدفات تشغيلية أولية</strong> لقياس جودة واستقرار المرحلة التجريبية وتوجيه قرارات التحسين، وليست ضمانات أو التزامات لنتائج فعلية مسبقة.
+                </span>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 11 — GO / NO-GO CRITERIA FOR OFFICIAL LAUNCH                        -->
+        <!-- ========================================================================= -->
+        <section id="slide-11" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/35 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">11</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">معايير الانتقال إلى الإطلاق الرسمي (Go / No-Go Decision)</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Scale Readiness Gate</span>
+            </div>
+
+            <div class="web-card-light p-8 sm:p-10 rounded-3xl space-y-6 shadow-web-card">
+                <p class="text-sm sm:text-base text-slate-700 font-bold">
+                    يُبنى قرار الانتقال من الإطلاق التجريبي إلى الإطلاق الرسمي والتوسع على تقييم موضوعي لأربعة محاور أساسية:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                        <span class="text-kaaf-green font-black text-sm block"><i class="fa-solid fa-microchip ml-1"></i> 1. الاستقرار التقني</span>
+                        <p class="text-slate-600">خلو المنصة من الأعطال الحرجة واستقرار الدخول والدروس على جميع الأجهزة.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                        <span class="text-amber-700 font-black text-sm block"><i class="fa-solid fa-book-open-reader ml-1"></i> 2. جودة التجربة التعليمية</span>
+                        <p class="text-slate-600">ثبات جودة الشرح وتفاعل الطلاب وملاءمة المحتوى للمنهج السعودي.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                        <span class="text-kaaf-blue font-black text-sm block"><i class="fa-solid fa-headset ml-1"></i> 3. جاهزية الفريق التشغيلي</span>
+                        <p class="text-slate-600">قدرة الإدارة التعليمية والدعم الفني على استيعاب أعداد أكبر بكفاءة.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                        <span class="text-emerald-700 font-black text-sm block"><i class="fa-solid fa-face-smile ml-1"></i> 4. رضا المستخدمين</span>
+                        <p class="text-slate-600">تحقيق مؤشرات رضا إيجابية من أولياء الأمور والطلاب المشاركين.</p>
+                    </div>
+                </div>
+
+                <!-- Decision Paths -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs">
+                    <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500/50 space-y-1.5">
+                        <strong class="text-emerald-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+                            <span>في حال تحقق المعايير الأربعة (GO):</span>
+                        </strong>
+                        <p class="text-emerald-800 leading-relaxed">
+                            ننتقل إلى مرحلة التوسع التدريجي، ونرفع أعداد الطلاب والميزانية التسويقية بشكل مدروس يتناسب مع الطاقة الاستيعابية للمنصة وفريق التدريس.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-500/50 space-y-1.5">
+                        <strong class="text-amber-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-rotate text-amber-600 text-base"></i>
+                            <span>في حال عدم تحقق أحد المعايير (OPTIMIZE FIRST):</span>
+                        </strong>
+                        <p class="text-amber-800 leading-relaxed">
+                            يتم تمديد فترة الاختبار ومعالجة التحديات التقنية أو التشغيلية المكتشفة بدقة قبل ضخ ميزانيات تسويقية أكبر أو فتح التسجيل العام.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 12 — ROLE OF KAAF GROUP & GOVERNANCE                                -->
+        <!-- ========================================================================= -->
+        <section id="slide-12" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">12</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">دور KAAF Group وتوزيع المسؤوليات</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Scope &amp; Governance</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- KAAF Group Responsibilities -->
+                <div class="lg:col-span-7 web-card-green p-6 sm:p-8 rounded-3xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-xl font-black text-white">مسؤوليات KAAF Group خلال المرحلة التجريبية</h3>
+                        <span class="px-3 py-1 rounded-full bg-kaaf-green/40 text-kaaf-goldLight text-[11px] font-bold">نطاق عمل KAAF</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">1. استراتيجية التواصل والإعلان</span>
+                            <p class="text-gray-300">إعداد خطة الرسائل التسويقية المناسبة لمرحلة الإطلاق الهادئ.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">2. تجهيز المحتوى التعريفي</span>
+                            <p class="text-gray-300">إعداد المواد التعريفية بالمنصة والمدرسين وارتباطها بالمناهج السعودية.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">3. الوصول للمجموعة الأولى</span>
+                            <p class="text-gray-300">إدارة الحملات المحدودة للوصول إلى أولياء الأمور والطلاب المناسبين.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">4. تنظيم استقبال الطلبات</span>
+                            <p class="text-gray-300">إعداد وتنظيم آلية استقبال طلبات الانضمام للمجموعة التجريبية.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">5. متابعة مؤشرات التسجيل</span>
+                            <p class="text-gray-300">رصد الاستجابة التسويقية ومعدلات التسجيل حتى اكتمال العدد.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-greenLight/30 space-y-1">
+                            <span class="text-kaaf-goldLight font-black block">6. تقرير الأداء والتوصيات</span>
+                            <p class="text-gray-300">تقديم تقرير بنتائج المرحلة التجريبية والتوصيات التسويقية للتوسع.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform & Academic Team Responsibilities -->
+                <div class="lg:col-span-5 web-card-gold p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold text-xs font-black border border-kaaf-gold/50 inline-block">
+                            توضيح حدود المسؤوليات
+                        </span>
+                        <h3 class="text-xl font-black text-white">مسؤولية فريق المنصة والإدارة التعليمية</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            لضمان وضوح الأدوار وتكامل العمل بين الطرفين خلال الأسابيع الثلاثة:
+                        </p>
+                        <ul class="space-y-2.5 text-xs text-gray-200">
+                            <li class="p-3 rounded-xl bg-black/60 border border-white/10 flex items-start gap-2">
+                                <i class="fa-solid fa-code text-kaaf-gold mt-0.5"></i>
+                                <span>تنفيذ الاختبارات التقنية الداخلية وإصلاح أخطاء البرمجة وتطوير خصائص المنصة.</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-black/60 border border-white/10 flex items-start gap-2">
+                                <i class="fa-solid fa-book-bookmark text-kaaf-gold mt-0.5"></i>
+                                <span>إعداد وضبط جودة المحتوى التعليمي وجداول الحصص وإدارة أداء المدرسين.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-greenLight/40 text-xs text-gray-200">
+                        <strong class="text-kaaf-greenLight block mb-1">التكامل المشترك:</strong>
+                        تدعم <strong>KAAF Group</strong> الجانب التسويقي وتنظيم استقبال المهتمين ورصد انطباعات السوق، بينما يتولى فريق المنصة الجوانب التقنية والتعليمية.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 13 — CLOSING                                                        -->
+        <!-- ========================================================================= -->
+        <section id="slide-13" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 web-card-green text-center space-y-8 shadow-glow-green">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="max-w-4xl mx-auto space-y-5">
+                <i class="fa-solid fa-quote-right text-4xl text-kaaf-gold"></i>
+                <h2 class="text-2xl sm:text-4xl font-black text-white leading-relaxed">
+                    «الانطلاقة الناجحة ما تبدأ بكثرة المستخدمين، تبدأ بتجربة تستحق ثقتهم.»
+                </h2>
+                <p class="text-base sm:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                    في <strong class="text-kaaf-goldLight">KAAF Group</strong> نؤمن أن الإطلاق المدروس هو الخطوة الأولى لبناء منصة تعليمية قادرة على النمو والاستمرار.
+                    <br>
+                    <strong class="text-kaaf-greenLight">نختبر اليوم، ونحسّن التجربة، ونستعد لانطلاقة أكبر وأكثر ثباتاً.</strong>
+                </p>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 max-w-2xl mx-auto space-y-5">
+                <span class="text-xs font-mono font-bold text-kaaf-gold uppercase tracking-widest block">KAAF GROUP • STRATEGIC LAUNCH PARTNER</span>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نرغب%20في%20اعتماد%20خطة%20الإطلاق%20التجريبي%20للمنصة%20التعليمية%20مع%20KAAF%20Group" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-kaaf-green via-kaaf-greenLight to-kaaf-green text-white font-black text-xs hover:shadow-lg hover:shadow-kaaf-green/40 transition-all flex items-center gap-2 border border-kaaf-gold/50">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>بدء تنفيذ خطة الإطلاق التجريبي مع KAAF Group</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-kaaf-border/60 bg-kaaf-dark/95 py-10 text-xs text-gray-400 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl overflow-hidden bg-black border border-kaaf-gold/50 flex items-center justify-center p-0.5">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div>
+                    <span class="block font-bold text-white">KAAF GROUP</span>
+                    <span class="block text-[10px] text-gray-400">Product Launch Consulting &amp; Digital Growth</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <span class="block font-bold text-gray-200">خطة الإطلاق التجريبي للمنصة التعليمية (3 أسابيع)</span>
+                <span class="block text-gray-400">منصة تعليم اللغة الإنجليزية وفق المناهج السعودية</span>
+            </div>
+
+            <div class="text-gray-400 font-mono text-[10px]">
+                &copy; KAAF Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CANVAS SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const particleCount = 45;
+            const colors = ['#00875A', '#00B377', '#D4AF37', '#06B6D4', '#0A4C86'];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+            window.addEventListener('touchmove', e => { if (e.touches.length > 0) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; } }, { passive: true });
+            window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.8;
+                    this.vy = (Math.random() - 0.5) * 0.8;
+                    this.radius = Math.random() * 2.5 + 1.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.4 + 0.3;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x, dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius && distance > 0) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= (dx / distance) * force * 3;
+                            this.y -= (dy / distance) * force * 3;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            }
+
+            function connect() {
+                const maxDistance = 140;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < maxDistance) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#00B377';
+                            ctx.globalAlpha = (1 - (distance / maxDistance)) * 0.25;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+                for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
+                connect();
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function() { init(); animate(); };
+        })();
+    </script>
+</body>
+</html>
